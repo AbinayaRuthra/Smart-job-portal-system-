@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart Job Portal | Find your next move</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" th:href="@{/}" aria-label="Smart Job Portal home">
+        <span class="brand-mark">S</span><span>smart<span class="brand-light">work</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+        <a class="nav-link active" th:href="@{/}">Find a job</a>
+        <a class="nav-link" href="#open-roles">Explore roles</a>
+    </nav>
+    <a class="top-action" href="#open-roles">Browse openings <span aria-hidden="true">↗</span></a>
+</header>
+
+<main>
+    <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+            <p class="eyebrow"><span class="status-dot"></span> YOUR NEXT CHAPTER STARTS HERE</p>
+            <h1 id="page-title">Good work.<br><span>Better fit.</span></h1>
+            <p class="intro-text">Find a role that fits your skills, your rhythm, and the life you want to build.</p>
+        </div>
+        <div class="intro-note" aria-label="Portal highlights">
+            <span class="note-number">01</span>
+            <span class="note-rule"></span>
+            <p>Thoughtful opportunities<br>from teams worth joining.</p>
+            <span class="note-mark" aria-hidden="true">✳</span>
+        </div>
+    </section>
+
+    <section class="search-section" aria-label="Search jobs">
+        <form class="search-form" th:action="@{/}" method="get">
+            <label for="query">Role, company, or skill</label>
+            <div class="search-controls">
+                <input id="query" name="query" type="search" th:value="${query}" placeholder="Try ‘Java’ or ‘remote’">
+                <button type="submit"><span aria-hidden="true">⌕</span> Search jobs</button>
+            </div>
+        </form>
+        <p class="search-hint">Popular: <a th:href="@{/(query='Java')}">Java</a><a th:href="@{/(query='Remote')}">Remote</a><a th:href="@{/(query='Product')}">Product</a></p>
+    </section>
+
+    <section class="roles-section" id="open-roles" aria-labelledby="roles-title">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">A GOOD PLACE TO BEGIN</p>
+                <h2 id="roles-title">Open roles <span class="result-count" th:text="${jobs.size()}">4</span></h2>
+            </div>
+            <p class="section-caption">Curated openings from teams<br>building what comes next.</p>
+        </div>
+
+        <div class="job-list" th:if="${!jobs.isEmpty()}">
+            <article class="job-row" th:each="job, stat : ${jobs}">
+                <span class="job-index" th:text="${#numbers.formatInteger(stat.count, 2)}">01</span>
+                <div class="job-main">
+                    <p class="job-company" th:text="${job.company}">Northstar Labs</p>
+                    <h3 th:text="${job.title}">Java Software Engineer</h3>
+                    <div class="job-meta">
+                        <span th:text="${job.location}">Bengaluru, India</span>
+                        <span class="meta-separator">/</span>
+                        <span th:text="${job.workMode}">Hybrid</span>
+                    </div>
+                    <div class="skill-list"><span class="skill" th:each="skill : ${job.skills}" th:text="${skill}">Java</span></div>
+                </div>
+                <div class="job-aside">
+                    <span class="salary" th:text="${job.salary}">₹12–18 LPA</span>
+                    <a class="detail-link" th:href="@{/jobs/{id}(id=${job.id})}">View role <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+        </div>
+        <div class="empty-state" th:if="${jobs.isEmpty()}">
+            <span class="empty-mark" aria-hidden="true">⌕</span>
+            <h3>No matching roles yet</h3>
+            <p>Try another title, company, location, or skill.</p>
+            <a th:href="@{/}">Clear search</a>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <span>SMARTWORK <span class="footer-year">/ 2026</span></span>
+    <span>Make your next move a good one.</span>
+</footer>
+</body>
+</html>
